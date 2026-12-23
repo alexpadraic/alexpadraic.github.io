@@ -1,273 +1,426 @@
 <!DOCTYPE html>
-<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
-<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js"> <!--<![endif]-->
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Alex Pellas | Product</title>
-  <meta name="description" content="">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="./images/apellas_llc_-_vectorized_logo.png">
-  <!--  Flex Template http://www.templatemo.com/tm-406-flex -->
-  <link href='http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Pellas | Product manager, data and AI</title>
+<meta name="description" content="Product manager who builds data and AI products. 8 years in product and over three hands-on in engineering, across car sharing, delivery and food data.">
+<meta property="og:title" content="Alex Pellas | Product manager, data and AI">
+<meta property="og:description" content="Product manager who builds data and AI products. 8 years in product and over three hands-on in engineering, across car sharing, delivery and food data.">
+<meta property="og:url" content="https://alexpadraic.github.io/">
+<link rel="icon" href="images/apellas_llc_-_vectorized_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef2f5);--soft:light-dark(#525c67,#a3afbb);
+--rule:light-dark(#e1e6eb,#27313b);--chip:light-dark(#eef1f4,#1f2730);--hover:light-dark(#f1f3f6,#1c242d);
+--deep:light-dark(#101418,#1a222b);--on:#eef2f5;--onsoft:#a9b5c1;--yel:#ffd84a;
+--w1:light-dark(#f4f6f9,#1a222c);--w2:light-dark(#e3e9ef,#131a22);
+--far:light-dark(#d8dfe6,#26303b);--far2:light-dark(#cbd4dd,#2d3844);
+--pipe:light-dark(#b7c2cd,#36424f);--pipeh:light-dark(#dde4ea,#4d5a69);
+--mach:light-dark(#2b3440,#3b4756);--machs:light-dark(#1f262f,#2e3844);--machh:light-dark(#566271,#62707f);
+--g1:light-dark(#46535f,#4d5b6b);--g2:light-dark(#252e38,#2b3541);--gly:#eef2f5;
+--mouth:light-dark(#0f1317,#0b0e12);--belt:light-dark(#1b2128,#0e1217);--beltt:light-dark(#38434f,#2b3541);
+--dash:light-dark(#5d6977,#4b5868);--rol:light-dark(#4a5563,#3e4957);--rolh:light-dark(#7d8996,#6b7887);
+--leg:light-dark(#2b3440,#2b3541);--floor:light-dark(#d4dbe2,#0c1014);
+--bf:light-dark(#ffffff,#e8edf2);--bs:light-dark(#c9d2db,#a9b5c1);--bt:light-dark(#e5eaef,#cdd6df);
+--pl:light-dark(#8995a2,#7a8693);--cast:light-dark(#232b34,#1a2029);
+--lbl:light-dark(#47515c,#b3bec9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.05;color:inherit}
+h1{font-size:clamp(34px,4.6vw,52px);letter-spacing:-0.02em}
+h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-0.015em}
+h3{font-size:22px;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}.scroll a{flex:none}
 
-  <link rel="stylesheet" href="css/bootstrap.min.css">
-  <script src="https://use.fontawesome.com/207339b977.js"></script>
-  <link rel="stylesheet" href="css/animate.css">
-  <link rel="stylesheet" href="css/templatemo_misc.css">
-  <link rel="stylesheet" href="css/templatemo_style.css">
+.hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-block:10px;background:var(--bg);border-bottom:1px solid var(--rule)}
+@media(min-width:900px){.hdr{position:sticky;top:0;z-index:5}}
+.me{font-size:20px;font-weight:800;text-decoration:none;padding-block:8px}
+.hdr nav{display:flex;gap:2px;margin-inline:-12px}
+.hdr nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;font-weight:600;text-decoration:none}
+.hdr nav a:hover{background:var(--hover)}
 
-  <script src="js/vendor/modernizr-2.6.1-respond-1.1.0.min.js"></script>
+.hgrid{display:grid;gap:clamp(28px,4vw,56px);align-items:center}
+@media(min-width:900px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}}
+.lede{font-size:17px;max-width:60ch;margin-top:20px}
+.key{display:flex;align-items:center;gap:18px;max-width:520px;margin-top:28px;padding:16px 22px;border-radius:16px;background:var(--yel);color:#101418}
+.key b{flex:none;font-size:clamp(46px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-0.03em}
+.key span{font-weight:600;line-height:1.35}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.pic{margin:0}
+.pic svg{display:block;width:100%;height:auto}
+
+.dark{background:var(--deep);color:var(--on)}
+.res{display:grid;gap:16px 44px;margin-top:30px}
+.res h3 small{display:block;margin-top:4px;font-size:15px;font-weight:600;color:var(--onsoft)}
+.res p{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;color:var(--onsoft)}
+.res b{font-size:38px;font-weight:800;line-height:1;letter-spacing:-0.03em;color:var(--on)}
+.res i{display:block;margin-bottom:4px;font-size:15px;font-style:normal;letter-spacing:0}
+@media(max-width:759px){.res h3:not(:first-child){margin-top:14px;padding-top:24px;border-top:1px solid #36424f}}
+@media(min-width:760px){.res{grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-auto-columns:minmax(0,1fr);row-gap:30px}.res p{display:block;max-width:30ch}.res b{display:block;margin-bottom:8px;font-size:clamp(44px,5vw,60px)}.res i{display:inline;font-size:.4em}}
+
+.cases{margin-top:30px}
+.case{display:grid;gap:14px 44px;padding-block:30px;border-top:1px solid var(--rule)}
+.case:last-child{border-bottom:1px solid var(--rule)}
+@media(min-width:820px){.case{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}}
+.fig{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:16px}
+.fig b{flex:none;font-size:40px;font-weight:800;line-height:1;letter-spacing:-0.02em}
+.fig span{max-width:30ch;font-size:15px;color:var(--soft)}
+.cb p{max-width:68ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.tags li{padding:5px 11px;border-radius:999px;background:var(--chip);font-size:14px;font-weight:600}
+
+.grid3{display:grid;gap:30px 44px;margin-top:30px}
+@media(min-width:700px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid3 h3{font-size:19px;margin-bottom:8px}
+.dark .grid3 p{color:var(--onsoft)}
+
+.next{display:grid;gap:44px}
+@media(min-width:900px){.next{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.next p{margin-top:16px;font-size:17px}
+.next ul{margin:14px 0 0;padding-left:1.2em}
+.next li{margin-top:10px;font-size:17px}
+@media(max-width:480px){nav a[href="#how"]{display:none}}
+.when{margin-top:8px;font-weight:600;color:var(--soft)}
+.cb p+p{margin-top:12px}
+.job{padding-block:20px}
+.job .when{margin-top:4px}
+.job .cb p+p{margin-top:2px}
+.job .cb .what{margin-top:6px;color:var(--soft)}
+.face{display:block;width:150px;height:150px;border-radius:50%;margin-top:22px;box-shadow:0 0 0 1px var(--rule)}
+.find a{display:flex;width:fit-content;align-items:center;min-height:44px;font-size:19px;font-weight:700}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
+
+.wall{fill:url(#wall)}.far{fill:var(--far)}.far2{fill:var(--far2)}
+.pipe{fill:none;stroke:var(--pipe);stroke-width:16;stroke-linecap:round}
+.pipeh{fill:none;stroke:var(--pipeh);stroke-width:4;stroke-linecap:round}
+.mach{fill:var(--mach)}.machs{fill:var(--machs)}
+.machh{fill:none;stroke:var(--machh);stroke-width:4;stroke-linecap:round}
+.glass{fill:url(#glass)}
+.gly{fill:none;stroke:var(--gly);stroke-width:3.5;stroke-linecap:round}
+.wl{fill:var(--gly);font:700 23px Manrope,system-ui,sans-serif}
+.mouth{fill:var(--mouth)}.belt{fill:var(--belt)}.beltt{fill:var(--beltt)}
+.dash{stroke:var(--dash);stroke-width:3;stroke-dasharray:14 18;animation:run 1.6s linear infinite}
+@keyframes run{to{stroke-dashoffset:-32}}
+.rol{fill:var(--rol)}.rolh{fill:var(--rolh)}.leg{fill:var(--leg)}.floor{fill:var(--floor)}
+.bf{fill:var(--bf)}.bs{fill:var(--bs)}.bt{fill:var(--bt)}
+.pl{stroke:var(--pl);stroke-width:3;stroke-linecap:round}
+.q{fill:var(--pl);font:800 30px Manrope,system-ui,sans-serif}
+.lbl{fill:var(--lbl);font:700 23px Manrope,system-ui,sans-serif}
+.cast{fill:var(--cast);opacity:.55}
+.tag{fill:var(--ink)}
+.ok{fill:none;stroke:var(--bg);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.hi{fill:var(--yel)}.carb{fill:var(--pl)}.trim{fill:none;stroke:var(--bs);stroke-width:3}
+.str{fill:none;stroke:var(--pl);stroke-width:2.5}
+.lamp{fill:#eef2f5}
+.chk{fill:none;stroke:#2b3440;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dash{animation:none}}
+</style>
 </head>
-
 <body>
-<!--[if lt IE 7]>
-<p class="chromeframe">You are using an outdated browser. <a href="http://browsehappy.com/">Upgrade your browser today</a> or <a href="http://www.google.com/chromeframe/?redirect=true">install Google Chrome Frame</a> to better experience this site.</p>
-<![endif]-->
 
-<div class="site-main" id="sTop">
-  <div class="site-header">
-    <div class="container">
-      <div class="row">
-        <div class="col-md-12 text-center">
-          <ul class="social-icons">
-            <li><a href="https://github.com/alexpadraic" class="fa fa-github"></a></li>
-            <li><a href="https://www.linkedin.com/in/alexander-pellas" class="fa fa-linkedin"></a></li>
-            <li><a href="https://twitter.com/alexpadraic" class="fa fa-twitter"></a></li>
-          </ul>
-        </div> <!-- /.col-md-12 -->
-      </div> <!-- /.row -->
-    </div> <!-- /.container -->
+<header class="band hdr">
+  <a class="me" href="#top">Alex Pellas</a>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#work">Work</a><a href="#experience">Experience</a><a href="#toolkit">Toolkit</a><a href="#how">How I work</a><a href="#next">Contact</a>
+  </nav>
+</header>
 
-    <div class="main-header">
-      <div class="container">
-        <div id="menu-wrapper">
-          <div class="row">
-            <div class="logo-wrapper col-md-2 col-sm-2">
-              <h1><a href="#">Alex Pellas</a></h1>
-            </div> <!-- /.logo-wrapper -->
-            <div class="col-md-10 col-sm-10 main-menu text-right">
-              <div class="toggle-menu visible-sm visible-xs"><i class="fa fa-bars"></i></div>
-              <ul class="menu-first">
-                <li class="active"><a href="#">Home</a></li>
-                <li><a href="#summary">Summary</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#contact">Contact</a></li>
-              </ul>
-            </div> <!-- /.main-menu -->
-          </div> <!-- /.row -->
-        </div> <!-- /#menu-wrapper -->
-      </div> <!-- /.container -->
-    </div> <!-- /.main-header -->
-  </div> <!-- /.site-header -->
+<main>
+<section class="band" id="top">
+  <div class="wrap hgrid">
+    <div>
+      <h1>I'm a product manager who builds data and AI products.</h1>
+      <p class="lede">I've worked with data my whole career: first as an analyst and consultant, then as an engineer, and now in product. I set up the data infrastructure at Getaround, launched data products at Rakuten, and built the platform behind a grocery health score.</p>
+      <div class="key"><b>8</b><span>years in product, and over three hands-on in data, backend, product and full-stack engineering</span></div>
+      <p class="cta"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="alex-pellas-resume.pdf">Resume (PDF)</a></p>
+    </div>
 
-  <div class="site-slider">
-    <div class="slider">
-      <div class="flexslider">
-        <ul class="slides">
-          <li>
-            <div class="overlay"></div>
-            <img src="images/sf-downtown.jpg" alt="">
-          </li>
-          <li>
-            <div class="overlay"></div>
-            <img src="images/sf-gg.jpg" alt="">
-          </li>
-          <li>
-            <div class="overlay"></div>
-            <img src="images/sf-karl.jpg" alt="">
-          </li>
-          <li>
-            <div class="overlay"></div>
-            <img src="images/sf-transam.jpg" alt="">
-          </li>
-        </ul>
-      </div> <!-- /.flexslider -->
-    </div> <!-- /.slider -->
-  </div> <!-- /.site-slider -->
-</div> <!-- /.site-main -->
+    <figure class="pic">
+      <svg viewBox="0 0 560 470" role="img" aria-labelledby="pic-t">
+        <title id="pic-t">A tugboat, a car and a parcel ride a conveyor belt into a machine that reads, cleans and models their data. A chart with a check mark comes out.</title>
+        <defs>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w1)"/><stop offset="1" style="stop-color:var(--w2)"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient>
+          <clipPath id="mclip"><rect x="196" y="150" width="192" height="234" rx="24"/></clipPath>
+        </defs>
 
+        <rect width="560" height="470" rx="28" class="wall"/>
 
-<div class="content-section" id="summary">
-  <div class="container">
+        <rect x="26" y="64" width="150" height="8" rx="4" class="far"/>
+        <rect x="26" y="128" width="150" height="8" rx="4" class="far"/>
+        <path class="far2" d="M36 49 H90 L85 64 H47 Q38 60 36 49 Z M50 49 V39 H73 V49 Z M54 39 V30 H67 V39 Z M77 49 V34 H82 V49 Z"/>
+        <rect x="98" y="26" width="30" height="38" rx="3" class="far2"/>
+        <rect x="134" y="38" width="28" height="26" rx="3" class="far2"/>
+        <rect x="40" y="96" width="30" height="32" rx="3" class="far2"/>
+        <rect x="76" y="104" width="22" height="24" rx="3" class="far2"/>
+        <path class="far2" d="M106 123 V115 Q106 110 112 109 L119 108 L127 99 Q129 97 132 97 H147 Q150 97 152 99 L160 108 L163 109 Q168 110 168 115 V123 Z"/>
+        <circle cx="120" cy="122.500" r="5.500" class="far2"/><circle cx="154" cy="122.500" r="5.500" class="far2"/>
+        <rect x="404" y="64" width="130" height="8" rx="4" class="far"/>
+        <rect x="414" y="34" width="24" height="30" rx="3" class="far2"/>
+        <path class="far2" d="M444 32 H478 V59 H444 Z M480 41 H491 L499 50 V59 H480 Z"/>
+        <circle cx="454" cy="59" r="5" class="far2"/><circle cx="489" cy="59" r="5" class="far2"/>
+        <rect x="506" y="32" width="22" height="32" rx="3" class="far2"/>
 
-    <div class="row">
-      <div class="heading-section col-md-12 text-center">
-        <h2>Summary</h2>
-        <p class="small-text">"You make your own luck if you stay at it long enough."</p>
-        <p>-Naval</p>
-      </div> <!-- /.heading-section -->
-    </div> <!-- /.row -->
+        <path class="pipe" d="M250 150 V112 Q250 90 228 90 H214 Q192 90 192 68 V-10"/>
+        <path class="pipeh" d="M244 146 V112 Q244 84 222 84"/>
+        <path class="pipe" d="M334 150 V100 Q334 78 356 78 H366 Q388 78 388 56 V-10"/>
+        <path class="pipeh" d="M328 146 V100 Q328 72 350 72"/>
 
-    <div class="row">
-      <div class="col-md-8 col-sm-6">
-        <p class="summary-text">Technical Product Manager with an Engineering and Analytics background.
-          <br><br>
-          <p class="summary-text">
-          Entrepreneurial product leader with deep expertise in marketplaces, data science, AI/ML, and engineering.
-          Known for driving impact through zero-to-one products like <a href="https://www.envoyage.us/">Envoyage</a> and <a href="https://techcrunch.com/2016/09/13/auto-trash-sorts-garbage-automatically-at-the-techcrunch-disrupt-hackathon/">Auto-Trash</a>, cited in 
-          <a href="https://www.nytimes.com/2018/12/21/technology/amazon-last-minute-gifts-shopping.html">The New York Times</a> and <a href="https://www.axios.com/2019/06/27/amazon-shipping-chart-fedex-ups-usps">Axios</a>. Passionate about crafting solutions that solve 
-          complex problems at scale.
-          </p>
-      </div> <!-- /.col-md-8 -->
+        <ellipse cx="282" cy="452" rx="262" ry="11" class="floor"/>
+        <path class="leg" d="M64 400 L52 452 H90 L80 400 Z"/>
+        <path class="leg" d="M478 400 L470 452 H508 L494 400 Z"/>
+        <rect x="14" y="366" width="532" height="38" rx="19" class="belt"/>
+        <rect x="14" y="362" width="532" height="14" rx="7" class="beltt"/>
+        <line x1="30" y1="369" x2="530" y2="369" class="dash"/>
+        <g>
+          <circle cx="44" cy="389" r="10" class="rol"/><circle cx="41" cy="386" r="3" class="rolh"/>
+          <circle cx="104" cy="389" r="10" class="rol"/><circle cx="101" cy="386" r="3" class="rolh"/>
+          <circle cx="164" cy="389" r="10" class="rol"/><circle cx="161" cy="386" r="3" class="rolh"/>
+          <circle cx="404" cy="389" r="10" class="rol"/><circle cx="401" cy="386" r="3" class="rolh"/>
+          <circle cx="464" cy="389" r="10" class="rol"/><circle cx="461" cy="386" r="3" class="rolh"/>
+          <circle cx="524" cy="389" r="10" class="rol"/><circle cx="521" cy="386" r="3" class="rolh"/>
+        </g>
 
-      <div class="col-md-4 col-sm-6">
-        <ul class="progess-bars">
-          <li>
-            <div class="progress">
-              <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" style="width: 90%;">Product 90%</div>
-            </div>
-          </li>
-          <li>
-            <div class="progress">
-              <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width: 70%;">Engineering 70%</div>
-            </div>
-          </li>
-          <li>
-            <div class="progress">
-              <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" style="width: 95%;">Analytics 95%</div>
-            </div>
-          </li>
-          <li>
-            <div class="progress">
-              <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width: 70%;">ML/AI 70%</div>
-            </div>
-          </li>
-        </ul>
-      </div> <!-- /.col-md-4 -->
-    </div> <!-- /.row -->
-  </div> <!-- /.container -->
-</div> <!-- /#services -->
+        <rect x="196" y="150" width="192" height="234" rx="24" class="mach"/>
+        <rect x="340" y="140" width="60" height="250" class="machs" clip-path="url(#mclip)"/>
+        <path class="machh" d="M199 360 V176 Q199 153 222 153 H340"/>
+        <rect x="272" y="142" width="40" height="12" rx="4" class="mach"/>
+        <circle cx="292" cy="128" r="17" class="lamp"/>
+        <path class="chk" d="M284 128 L290 134 L301 122"/>
+        <rect x="214" y="172" width="156" height="46" rx="10" class="glass"/>
+        <rect x="214" y="228" width="156" height="46" rx="10" class="glass"/>
+        <rect x="214" y="284" width="156" height="46" rx="10" class="glass"/>
+        <circle cx="243" cy="192" r="9" class="gly"/>
+        <path class="gly" d="M250 199 L259 208"/>
+        <text x="280" y="203" class="wl">read</text>
+        <path class="gly" stroke-linejoin="round" d="M231 240 H259 L249 253 V265 L241 261 V253 Z"/>
+        <text x="280" y="259" class="wl">clean</text>
+        <path class="gly" stroke-linejoin="round" d="M230 318 L240 306 L248 311 L261 296"/>
+        <text x="280" y="315" class="wl">model</text>
+        <path class="mouth" d="M214 384 V352 Q214 340 226 340 H358 Q370 340 370 352 V384 Z"/>
+        <rect x="214" y="362" width="156" height="14" class="beltt"/>
 
-<div class="content-section" id="portfolio">
-  <div class="container">
+        <text x="30" y="226" class="lbl">messy inputs</text>
+        <path class="bt" d="M134 262 L142 255 H192 L184 262 Z"/>
+        <rect x="134" y="262" width="50" height="100" class="bf"/>
+        <path class="bs" d="M184 262 L192 255 V355 L184 362 Z"/>
+        <rect x="154" y="262" width="10" height="13" class="bs"/>
+        <path class="pl" d="M143 284 V299 M149 284 V299 M154 284 V299 M161 284 V299 M166 284 V299 M175 284 V299 M143 307 H168"/>
+        <path class="carb" d="M104 350 V341 Q104 333 112 332 L121 331 L131 318 Q133 315 137 315 H159 Q163 315 166 318 L176 331 L181 333 Q187 335 187 342 V350 Q187 353 184 353 H107 Q104 353 104 350 Z"/>
+        <path class="bf" d="M127 331 L136 320 H145 V331 Z M149 331 V320 H158 L168 331 Z"/>
+        <circle cx="123" cy="353" r="9" class="machs"/><circle cx="123" cy="353" r="3.500" class="bs"/>
+        <circle cx="168" cy="353" r="9" class="machs"/><circle cx="168" cy="353" r="3.500" class="bs"/>
+        <path class="str" d="M59 294 V278"/>
+        <rect x="81" y="300" width="10" height="36" class="mach"/>
+        <rect x="81" y="306" width="10" height="7" class="hi"/>
+        <rect x="47" y="292" width="24" height="22" class="bf"/><rect x="66" y="292" width="5" height="22" class="bs"/>
+        <rect x="50" y="296" width="13" height="7" rx="1.500" class="machs"/>
+        <rect x="41" y="312" width="37" height="24" class="bf"/><rect x="72" y="312" width="6" height="24" class="bs"/>
+        <circle cx="50" cy="323" r="3" class="rol"/><circle cx="61" cy="323" r="3" class="rol"/>
+        <path class="machs" d="M20 334 H98 L91 362 H38 Q23 355 20 334 Z"/>
+        <path class="trim" d="M23 341 H96"/>
+        <text x="21" y="318" class="q">?</text>
+        <text x="106" y="304" class="q">?</text>
 
-    <div class="row">
-      <div class="heading-section col-md-12 text-center">
-        <h2>Portfolio</h2>
-      </div> <!-- /.heading-section -->
-    </div> <!-- /.row -->
+        <text x="544" y="130" text-anchor="end" class="lbl">numbers you</text>
+        <text x="544" y="156" text-anchor="end" class="lbl">can check</text>
+        <path class="cast" d="M500 362 L536 362 L526 355 L510 355 Z"/>
+        <rect x="404" y="250" width="96" height="112" class="bf"/>
+        <path class="bs" d="M500 250 L508 243 V355 L500 362 Z"/>
+        <path class="bt" d="M404 250 L412 243 H508 L500 250 Z"/>
+        <path class="pl" d="M417 267 H462 M417 277 H445 M416 347 H490"/>
+        <rect x="419" y="325" width="13" height="20" class="rol"/><rect x="437" y="314" width="13" height="31" class="rol"/>
+        <rect x="455" y="302" width="13" height="43" class="rol"/><rect x="473" y="287" width="13" height="58" class="hi"/>
+        <path class="str" d="M506 246 Q511 234 514 225"/>
+        <circle cx="516" cy="200" r="26" class="tag"/>
+        <path class="ok" d="M504 201 L513 210 L529 191"/>
+      </svg>
+    </figure>
+  </div>
+</section>
 
-    <div class="row">
+<section class="band dark" id="results">
+  <div class="wrap">
+    <h2>Results</h2>
+    <div class="res">
+      <h3>Rakuten<small>2017 to 2019</small></h3>
+      <p><b>3x</b><span>ARR growth year over year, from data products I launched</span></p>
+      <p><b>$50M</b><span>ARR of data products running on pipelines I built</span></p>
+      <p><b>95%</b><span>less time to develop a data attribute</span></p>
+      <h3>Getaround<small>2019 to 2024</small></h3>
+      <p><b><i>up to</i> 50%</b><span>lower claims costs in 6 months, from its first production AI model</span></p>
+      <p><b>75%</b><span>lower paid customer acquisition cost in 9 months, from an ad platform I built</span></p>
+      <p><b>20%</b><span>more revenue from surge pricing</span></p>
+      <h3>FoodHealth<small>2025 to present</small></h3>
+      <p><b>1M</b><span>products scored and approved, up from 100k</span></p>
+      <p><b>~5M</b><span>product records added from 4+ new sources</span></p>
+      <p><b>867</b><span>merged pull requests in 16 months</span></p>
+    </div>
+  </div>
+</section>
 
-      <div class="portfolio-item col-md-3 col-sm-6">
-        <div class="portfolio-thumb">
-          <img src="images/gallery/envoyage.jpg" alt="">
-          <div class="portfolio-overlay">
-            <h3>Envoyage</h3>
-            <p>React Native universal app to serve the tugboat industry.</p>
-            <a href="https://www.envoyage.us/" class="expand">
-              <img src="images/envoyage.ico">
-            </a>
-          </div> <!-- /.portfolio-overlay -->
-        </div> <!-- /.portfolio-thumb -->
-      </div> <!-- /.portfolio-item -->
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>What I do</h2>
+    <div class="cases">
+      <article class="case">
+        <div><h3>Product management</h3><p class="fig"><b>5</b><span>teams whose roadmaps I ran at Getaround</span></p></div>
+        <div class="cb">
+          <p><b>Getaround.</b> I joined as a product manager and left as product lead. I built an ad platform on AI-clustered cohorts, and led the Kayak and Volkswagen integrations.</p>
+          <p><b>Rakuten.</b> I launched data products for delivery, rideshare and e-commerce. Their data was cited by <a href="https://www.nytimes.com/2018/12/21/technology/amazon-last-minute-gifts-shopping.html">The New York Times</a> and <a href="https://www.axios.com/2019/06/27/amazon-shipping-chart-fedex-ups-usps">Axios</a>.</p>
+          <p><b>FoodHealth.</b> I built a report that shows food manufacturers what drives a product's score, and the first prototype of a benchmarks product that shows how a recipe change moves the score, sales and label claims. I also built the shopper insights in a product we sold to a global packaged-food brand.</p>
+          <p><b>Envoyage.</b> I co-founded the company and ran it as CEO. We built a prototype for tug companies and ship pilots in the San Francisco Bay Area: a Vertex AI model trained on past jobs and NOAA weather forecasts to predict the fuel and time a route would take.</p>
+          <ul class="tags"><li>Roadmaps</li><li>Product discovery</li><li>Prototyping</li><li>Go-to-market</li><li>Pricing</li><li>Growth</li></ul>
+        </div>
+      </article>
+      <article class="case">
+        <div><h3>Data engineering</h3><p class="fig"><b>2 min to 10 s</b><span>query time at Getaround after the move to BigQuery</span></p></div>
+        <div class="cb">
+          <p><b>Getaround.</b> I set up the company's data infrastructure. I moved it off the production Postgres database to BigQuery on Google Cloud, and moved ETL to Airflow, which improved uptime and lowered cost.</p>
+          <p><b>FoodHealth.</b> I moved scoring from a legacy Django app into Dagster and automated QA and score reporting, which took time to score from weeks to minutes.</p>
+          <p><b>Rakuten.</b> I built Airflow and Matillion pipelines, and moved systems from Redshift to Snowflake, which improved query performance 90%.</p>
+          <ul class="tags"><li>BigQuery</li><li>Airflow</li><li>dbt</li><li>Dagster</li><li>Snowflake</li><li>PostgreSQL</li></ul>
+        </div>
+      </article>
+      <article class="case">
+        <div><h3>Backend, product and full-stack engineering</h3><p class="fig"><b>25</b><span>repositories I shipped code to at FoodHealth</span></p></div>
+        <div class="cb">
+          <p><b>Rakuten.</b> I joined as a software engineer. Later, as a product manager, I improved internal tools so that a data attribute took 95% less time to develop.</p>
+          <p><b>FoodHealth.</b> On the backend, I built the client feeds behind Hy-Vee's January 2026 launch of the score, and ran product search and swap recommendations. On the front end, I built home-screen widgets for iOS and Android, and deep links across the app, website and landing pages. I also moved the company from DigitalOcean to Google Cloud, and have run production since August 2026.</p>
+          <ul class="tags"><li>Python</li><li>TypeScript</li><li>Node</li><li>React Native</li><li>Kubernetes</li><li>Argo CD</li><li>Terraform</li></ul>
+        </div>
+      </article>
+      <article class="case">
+        <div><h3>AI in production</h3><p class="fig"><b>25x</b><span>lower cost than the LLM in production, in my added-sugar benchmark, at 1.42 g mean error</span></p></div>
+        <div class="cb">
+          <p><b>Getaround.</b> I launched <a href="https://www.businesswire.com/news/home/20230531005444/en/Getaround-Launches-AI-Based-TrustScore-v2.0-to-Enhance-Profitability-and-Carsharing-Marketplace-Safety/">TrustScore</a>, the company's first production AI model, which cut claims costs, and surge pricing on demand prediction models. I built the pipelines and tests in Vertex AI, Airflow and dbt.</p>
+          <p><b>FoodHealth.</b> I built OCR that reads nutrition labels from pack photos, and benchmarked models on 200 products with known answers. AI only fills fields that are empty, and every filled value is flagged. I also built Claude Code plugins so dietitians can score, approve and publish with no database credentials.</p>
+          <ul class="tags"><li>Vertex AI</li><li>Gemini</li><li>Cloud Vision</li><li>XGBoost</li><li>Claude Code</li><li>MCP</li></ul>
+        </div>
+      </article>
+      <article class="case">
+        <div><h3>Trade and health analysis</h3><p class="fig"><b>48.94</b><span>out of 100: the typical US grocery basket, from our 2025 report with NielsenIQ</span></p></div>
+        <div class="cb">
+          <p><b>Moffatt &amp; Nichol.</b> I turned messy container and volumetric trade data into forecasts of trade volumes. I also built least-cost market areas that showed ports which import and export regions they could serve most cheaply, and what they could do to compete.</p>
+          <p><b>FoodHealth.</b> I ran the analysis behind <a href="https://nielseniq.com/global/en/news-center/2025/americas-grocery-carts-are-getting-a-health-check-new-data-from-foodhealth-co-and-nielseniq-reveal-what-were-really-eating">The Health of America's Grocery Carts</a>. I built the sample weighting, re-ran our NHANES analysis of how food scores relate to health, and cross-referenced census data and health outcomes.</p>
+          <p><b>APELLAS, LLC.</b> Through my own company, I did data engineering for transportation consulting firms and the American Association of Port Authorities.</p>
+          <ul class="tags"><li>Forecasting</li><li>Survey weighting</li><li>NHANES</li><li>Census data</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-      <div class="portfolio-item col-md-3 col-sm-6">
-        <div class="portfolio-thumb">
-          <img src="images/gallery/autotrash.jpg" alt="">
-          <div class="portfolio-overlay">
-            <h3>Auto-Trash</h3>
-            <p>Auto-sorting trashcan using Tensorflow's image recognition library, Python & RasPi - <a href="https://techcrunch.com/2016/09/13/auto-trash-sorts-garbage-automatically-at-the-techcrunch-disrupt-hackathon/" style="color:green;">won at DisruptSF's hackathon</a></p>
-            <ul>
-              <li><a href="https://github.com/alexpadraic/autotrash" class="expand">
-                <i class="fa fa-github"></i>
-              </a></li>
-              <li><a href="https://techcrunch.com/2016/09/13/auto-trash-sorts-garbage-automatically-at-the-techcrunch-disrupt-hackathon/" class="expand">
-                <img src="images/tc-logo.png">
-              </a></li>
-            </ul>
-          </div> <!-- /.portfolio-overlay -->
-        </div> <!-- /.portfolio-thumb -->
-      </div> <!-- /.portfolio-item -->
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="cases">
+      <article class="case job">
+        <div><h3>FoodHealth Company</h3><p class="when">May 2025 to present</p></div>
+        <div class="cb"><p><b>Product Manager</b> (lead level)</p><p class="what">A 1 to 100 health score for groceries, shown on Kroger's and Hy-Vee's sites.</p></div>
+      </article>
+      <article class="case job">
+        <div><h3>Envoyage</h3><p class="when">Feb 2024 to May 2025</p></div>
+        <div class="cb"><p><b>Co-founder and CEO</b></p><p class="what">Early-stage startup for tugboat routing.</p></div>
+      </article>
+      <article class="case job">
+        <div><h3>Getaround</h3><p class="when">Nov 2019 to Feb 2024</p></div>
+        <div class="cb"><p><b>Product Lead, Growth, SaaS and AI/ML</b> from January 2022</p><p><b>Senior Product Manager, Marketplace Dynamics and Data</b> from July 2020</p><p><b>Product Manager, Data and AI/ML</b> from November 2019</p><p class="what">Car-sharing marketplace.</p></div>
+      </article>
+      <article class="case job">
+        <div><h3>Rakuten</h3><p class="when">Feb 2017 to Nov 2019</p></div>
+        <div class="cb"><p><b>Product Manager, Data</b> from July 2018</p><p><b>Software Engineer</b> from February 2017</p><p class="what">E-commerce and delivery data.</p></div>
+      </article>
+      <article class="case job">
+        <div><h3>APELLAS, LLC</h3><p class="when">Aug 2016 to Aug 2019</p></div>
+        <div class="cb"><p><b>Data Engineer</b></p><p class="what">My own company.</p></div>
+      </article>
+      <article class="case job">
+        <div><h3>Moffatt &amp; Nichol</h3><p class="when">2012 to 2013, 2014 to 2016</p></div>
+        <div class="cb"><p><b>Commercial Consultant, International Trade and Logistics</b></p></div>
+      </article>
+      <article class="case job">
+        <div><h3>Marathon Energy</h3><p class="when">2013 to 2014</p></div>
+        <div class="cb"><p><b>Settlements and Pricing Analyst</b></p></div>
+      </article>
+      <article class="case job">
+        <div><h3>Auto-Trash</h3><p class="when">2016</p></div>
+        <div class="cb"><p><b>Side project</b></p><p class="what">A trash can that sorts its own garbage with TensorFlow on a Raspberry Pi, built with three teammates. <a href="https://techcrunch.com/2016/09/13/auto-trash-sorts-garbage-automatically-at-the-techcrunch-disrupt-hackathon/">TechCrunch covered it</a> at its 2016 Disrupt hackathon, and the <a href="https://github.com/alexpadraic/auto-trash">code is on GitHub</a>.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-      <div class="portfolio-item col-md-3 col-sm-6">
-        <div class="portfolio-thumb">
-          <img src="images/gallery/patrol.jpg" alt="">
-          <div class="portfolio-overlay">
-            <h3>Patrol</h3>
-            <p>Crime data mapping web-app using MEAN stack, Google Maps API, and SFOpen Data to show crime by type at certain hours of day/week</p>
-            <a href="https://github.com/alexpadraic/Patrol" class="expand">
-              <i class="fa fa-github"></i>
-            </a>
-          </div> <!-- /.portfolio-overlay -->
-        </div> <!-- /.portfolio-thumb -->
-      </div> <!-- /.portfolio-item -->
+<section class="band" id="toolkit">
+  <div class="wrap">
+    <h2>Toolkit</h2>
+    <div class="grid3">
+      <div><h3>Pipelines and orchestration</h3><p>Dagster, Airflow, dbt, Meltano, Dataform, Databricks</p></div>
+      <div><h3>Storage and search</h3><p>PostgreSQL, BigQuery, Snowflake, OpenSearch, Weaviate, pgvector</p></div>
+      <div><h3>AI and ML in production</h3><p>Vertex AI, Gemini, Cloud Vision, OpenAI models, OCR, LLM extraction and imputation, model benchmarking, XGBoost, kNN ranking</p></div>
+      <div><h3>Infrastructure</h3><p>GCP, AWS, Cloud Run, Kubernetes, Helm, Argo CD, Terraform, IAM and network design</p></div>
+      <div><h3>Product and analytics</h3><p>Roadmaps, A/B testing, go-to-market, funnel and cohort analysis, RICE prioritization, PostHog, RevenueCat, Singular, Metabase</p></div>
+      <div><h3>Languages and agents</h3><p>Python, SQL, TypeScript, Node, React, React Native, some PHP. Claude Code, MCP servers and custom agent skills</p></div>
+    </div>
+  </div>
+</section>
 
-      <div class="portfolio-item col-md-3 col-sm-6">
-        <div class="portfolio-thumb">
-          <img src="images/gallery/chowsource.jpg" alt="">
-          <div class="portfolio-overlay">
-            <h3>ChowSource</h3>
-            <p>Rails web-app using Facebook OAuth for the purpose of restaurants crowd-sourcing recipes to compile menus</p>
-            <a href="https://github.com/alexpadraic/chowsource" class="expand">
-              <i class="fa fa-github"></i>
-            </a>
-          </div> <!-- /.portfolio-overlay -->
-        </div> <!-- /.portfolio-thumb -->
-      </div> <!-- /.portfolio-item -->
-    </div> <!-- /.row -->
-  </div> <!-- /.container -->
-</div> <!-- /#portfolio -->
+<section class="band dark" id="how">
+  <div class="wrap">
+    <h2>How I work</h2>
+    <div class="grid3">
+      <div><h3>Prove it on real data first</h3><p>I size the win on production data, read-only, before building. The OCR pipeline got built because a 450-product sample said yes.</p></div>
+      <div><h3>Cut over on parity, not confidence</h3><p>A migration ships when the new system reproduces the old one's outputs exactly, so consumers switch a connection instead of rewriting queries.</p></div>
+      <div><h3>Writes go through the front door</h3><p>People read under their own identity with no shared passwords. Writes run as orchestrated jobs that leave a trail.</p></div>
+      <div><h3>Test before main</h3><p>Nothing reaches the main branch untested, especially where one deploy tag ships everything behind it.</p></div>
+      <div><h3>Docs move with the code</h3><p>Runbooks, READMEs and agent skills change in the same pull request as the behavior they describe.</p></div>
+      <div><h3>Plain English first</h3><p>Every readout opens with what it means for the reader. The detail comes after, for whoever needs it.</p></div>
+    </div>
+  </div>
+</section>
 
-<div class="content-section" id="contact">
-  <div class="container">
+<section class="band" id="next">
+  <div class="wrap next">
+    <div>
+      <h2>What I'm looking for next</h2>
+      <p>Senior, staff or lead roles where I own a product or a system end to end:</p>
+      <ul>
+        <li>Product or technical product roles where the product runs on data or AI</li>
+        <li>Data, backend or product engineering roles</li>
+        <li>An early company that needs one person to do both</li>
+      </ul>
+      <p>I live in Mendocino, California. Remote works best, or up to two days a week in the Bay Area.</p>
+    </div>
+    <div class="find">
+      <h2>Find me</h2>
+      <img class="face" src="images/alex.jpg" width="150" height="150" alt="Illustrated portrait of Alex Pellas">
+      <p><a href="mailto:alex.padraic@gmail.com">alex.padraic@gmail.com</a>
+      <a href="https://www.linkedin.com/in/alexander-pellas">LinkedIn</a>
+      <a href="https://github.com/alexpadraic">GitHub</a>
+      <a href="alex-pellas-resume.pdf">Resume (PDF)</a></p>
+    </div>
+  </div>
+</section>
+</main>
 
-    <div class="row">
-      <div class="heading-section col-md-12 text-center">
-        <h2>Contact</h2>
-      </div> <!-- /.heading-section -->
-    </div> <!-- /.row -->
+<footer class="band">
+  <p class="wrap">Pull request counts come from GitHub. Page built with Claude Code from my own commit history and notes.</p>
+</footer>
 
-    <div class="row">
-      <div class="team-member col-md-4 col-sm-4">
-      </div> <!-- /.team-member -->
-      <div class="team-member col-md-4 col-sm-4">
-        <div class="member-thumb">
-          <img src="images/apellas-prisma.jpg" alt="">
-          <div class="team-overlay">
-            <h3>Alex</h3>
-            <span>Product | Developer | Analyst</span>
-            <ul class="social">
-              <li><a href="https://github.com/alexpadraic" class="fa fa-github"></a></li>
-              <li><a href="https://www.linkedin.com/in/alexander-pellas" class="fa fa-linkedin"></a></li>
-              <li><a href="https://twitter.com/alexpadraic" class="fa fa-twitter"></a></li>
-            </ul>
-          </div> <!-- /.team-overlay -->
-        </div> <!-- /.member-thumb -->
-      </div> <!-- /.team-member -->
-      <div class="team-member col-md-4 col-sm-4">
-      </div> <!-- /.team-member -->
-    </div> <!-- /.row -->
-  </div> <!-- /.container -->
-</div> <!-- /#contact -->
-<div class="text-center col-md-12 col-xs-12"><iframe src="https://docs.google.com/document/d/e/2PACX-1vSg3-v1VF73t2X9FW5mFvUlR_KKxNapQKx_hVtenJlBeoK1qEl1nZi4afmbvxhq3L-jSkQ_jIpl2WAK/pub?embedded=true" height="950" width="750"></iframe></div>
-<div id="footer">
-  <div class="container">
-    <div class="row">
-      <div class="col-md-8 col-xs-12 text-left">
-        <span>Copyright &copy; 2024 APELLAS, LLC</span>
-      </div> <!-- /.text-center -->
-      <div class="col-md-4 hidden-xs text-right">
-        <a href="#top" id="go-top">Back to top</a>
-      </div> <!-- /.text-center -->
-    </div> <!-- /.row -->
-  </div> <!-- /.container -->
-</div> <!-- /#footer -->
-
-<script src="js/vendor/jquery-1.11.0.min.js"></script>
-<script>window.jQuery || document.write('<script src="js/vendor/jquery-1.11.0.min.js"><\/script>')</script>
-<script src="js/bootstrap.js"></script>
-<script src="js/plugins.js"></script>
-<script src="js/main.js"></script>
-<script type="text/javascript">
-  jQuery(function($){
-  /* Simulate hover on iPad
-  * http://stackoverflow.com/questions/2851663/how-do-i-simulate-a-hover-with-a-touch-in-touch-enabled-browsers
-  --------------------------------------------------------------------------------------------------------------*/
-  $('body').bind('touchstart', function() {});
-  });
-</script>
 </body>
 </html>
