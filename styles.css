@@ -1,0 +1,341 @@
+/* The page is drawn as a transit map: five kinds of work are five lines, and each job is a station.
+   1. Tokens: change a color, a type size or a space here and it changes everywhere.
+   2. Parts: buttons, letter badges, black signs. Use them anywhere.
+   3. Sections: the page from top to bottom.
+   4. Smaller screens. */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  color-scheme: light dark;
+
+  /* page */
+  --paper: #ffffff;
+  --ink: #0b0b0b;
+  --grey: #454b52;       /* quieter text */
+  --rule: #d9dde1;       /* thin rules */
+  --mute: #dfe3e6;       /* lines that are not picked, then their text and rings */
+  --mute-ink: #5a6169;
+  --mute-ring: #c3c9cf;
+
+  /* one color for each line of work */
+  --pm: #d8341c;
+  --data: #1d5fe0;
+  --eng: #00806a;
+  --ai: #f2a600;
+  --ana: #0b0b0b;
+  --on-ana: #ffffff;     /* text on that line */
+
+  /* signs, the same in light and dark */
+  --sign: #0b0b0b;
+  --sign-soft: #d9dde1;
+  --sign-grey: #b9bfc6;
+  --sign-rule: #3a3f45;
+  --sign-ring: #6b737b;
+  --park: #693f23;
+  --park-rule: #a8825f;
+
+  /* type */
+  --font: Barlow, "Helvetica Neue", Arial, sans-serif;
+  --hero: 68px;
+  --head: 46px;
+  --number: 38px;
+  --title: 30px;
+  --lead: 22px;
+  --name: 20px;
+  --body: 18px;
+  --text: 17px;
+  --small: 16px;
+  --tiny: 15px;
+
+  /* space */
+  --side: 64px;          /* page edge */
+  --indent: 208px;       /* text beside the five lines */
+  --space: 92px;         /* between sections */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #17191c;
+    --ink: #f1f2f3;
+    --grey: #b4bac1;
+    --rule: #383d43;
+    --mute: #31363c;
+    --mute-ink: #a3aab1;
+    --mute-ring: #596067;
+    --pm: #dc3921;
+    --data: #2f6df0;
+    --eng: #00846d;
+    --ana: #f1f2f3;
+    --on-ana: #0b0b0b;
+  }
+}
+
+/* A line's class gives an element its color (--c), the text color on it (--on) and its place in each map. */
+.pm   { --c: var(--pm);   --on: #ffffff;       --x: 140px; --col: 3; }
+.data { --c: var(--data); --on: #ffffff;       --x: 121px; --col: 2; }
+.eng  { --c: var(--eng);  --on: #ffffff;       --x: 102px; --col: 1; }
+.ai   { --c: var(--ai);   --on: #0b0b0b;       --x: 83px;  --col: 4; }
+.ana  { --c: var(--ana);  --on: var(--on-ana); --x: 64px;  --col: 0; }
+
+/* ---------- 2. Parts ---------- */
+*, ::before, ::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; overflow-x: hidden; overflow-x: clip; background: var(--paper); color: var(--ink); font: var(--body)/1.5 var(--font); }
+h1, h2, h3, p, ol, ul { margin: 0; }
+h1, h2, h3 { font-weight: 700; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: var(--hero); line-height: .98; letter-spacing: -1px; }
+h2 { font-size: var(--head); line-height: 1.02; letter-spacing: -.6px; }
+ol { padding: 0; list-style-type: ""; }  /* "" and not none, so Safari still reads it out as a list */
+img { display: block; height: auto; }
+a { color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sign :focus-visible { outline-color: var(--ai); }
+
+.wrap { position: relative; max-width: 1280px; margin: 0 auto; padding: 0 var(--side); }
+.quiet { color: var(--grey); }
+.nb { white-space: nowrap; }
+
+.sign { background: var(--sign); color: #ffffff; }
+.sign.rule { padding-top: 12px; }
+.sign.rule::before { content: ""; display: block; height: 3px; background: #ffffff; }
+
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: flex; align-items: center; height: 48px; padding: 0 22px; border: 2px solid #ffffff; border-radius: 6px; background: #ffffff; color: var(--sign); font-weight: 600; text-decoration: none; }
+.btn.ghost { background: var(--sign); color: #ffffff; }
+.btn:hover { border-color: var(--ai); background: var(--ai); color: #0b0b0b; }
+
+.badge { display: inline-block; flex: none; width: var(--size, 28px); height: var(--size, 28px); border-radius: 50%; background: var(--c); color: var(--on); font-size: calc(var(--size, 28px) * .6); font-weight: 700; line-height: var(--size, 28px); text-align: center; }
+.badge.mid { --size: 34px; }
+.badge.big { --size: 44px; }
+.sign .ana { --c: #ffffff; --on: #0b0b0b; }
+
+/* ---------- 3. Sections ---------- */
+
+/* Top */
+.band { display: none; }
+.name { font-size: 26px; font-weight: 700; line-height: 44px; letter-spacing: -.2px; text-decoration: none; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 32px; padding: 12px 0; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.bar nav a { font-weight: 600; line-height: 44px; text-decoration: none; }
+.bar nav a:hover, .links a:hover, .mail:hover { color: var(--ai); }
+.intro { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 32px 64px; align-items: end; padding: 22px 0 40px; }
+.years { max-width: 600px; margin-top: 20px; font-size: var(--lead); font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.lede { color: var(--sign-soft); }
+.intro .btns { margin-top: 20px; }
+
+/* Job buttons: they need the script at the end of the page, so they only show when it can run */
+.pick { display: none; flex-wrap: wrap; align-items: center; gap: 12px 26px; padding: 20px 0 22px; border-top: 1px solid var(--sign-rule); }
+.js .pick { display: flex; }
+.pick p { font-size: var(--lead); font-weight: 700; line-height: 1.2; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 17px 0 8px; border: 2px solid var(--sign-ring); border-radius: 23px; background: var(--sign); color: #ffffff; font-size: var(--text); font-weight: 600; }
+.opt:first-child { padding-left: 17px; }
+.opt:hover { border-color: #ffffff; }
+.opt[aria-pressed="true"] { border-color: #ffffff; background: #ffffff; color: #0b0b0b; }
+.opt[aria-pressed="true"] .ana { --c: #0b0b0b; --on: #ffffff; }
+
+/* Career map, wide screens */
+.map { overflow: hidden; }
+.canvas { position: relative; width: 1280px; height: 414px; margin: 0 auto; }
+.draw { position: absolute; inset: 0 0 auto; height: 290px; }
+.draw svg { position: absolute; overflow: visible; }
+.draw img { position: absolute; left: -8px; top: 14px; width: 310px; }
+.track { fill: none; stroke: var(--c); stroke-width: 28; }
+.track.next { stroke-dasharray: 6 6; }
+.pill { fill: var(--paper); stroke: var(--ink); stroke-width: 4.5; }
+.letters circle { fill: var(--paper); }
+.letters text { fill: var(--ink); font-size: var(--tiny); font-weight: 700; text-anchor: middle; }
+.label { fill: var(--on); font-size: var(--small); font-weight: 600; }
+.track, .label, .pill, .stations li { transition: stroke .25s, fill .25s, color .25s; }
+.stations li { position: absolute; top: 292px; font-size: var(--tiny); line-height: 1.3; text-align: center; }
+.stations b, .stations span { display: block; }
+.stations b { font-size: var(--body); line-height: 1.2; }
+.stations span:last-child { margin-top: 4px; }
+
+@media (prefers-reduced-motion: no-preference) { .draw { animation: draw 1.5s cubic-bezier(.45, 0, .2, 1) both; } }
+@keyframes draw {
+  from { clip-path: inset(-60px 100% -60px -2000px); }
+  to   { clip-path: inset(-60px -40px -60px -2000px); }
+}
+
+/* Career map, phones and tablets: each job draws its own piece of every line, so it fits any amount of text */
+.map-tall { display: none; }
+.map-tall ol { padding: 26px 0 18px; }
+.map-tall li { position: relative; padding: 0 0 20px 102px; font-size: var(--small); line-height: 1.4; }
+.map-tall li > span, .map-tall li > b { display: block; }
+.map-tall li > b { font-size: var(--name); line-height: 1.45; }
+.rail { position: absolute; left: 4px; top: 0; bottom: 0; }
+.rail i { position: absolute; left: calc(var(--col) * 17px); top: 0; bottom: -1px; width: 12px; background: var(--c); }
+.rail .start { bottom: auto; height: 16px; }
+.map-tall li:first-child .rail i { top: 14px; -webkit-mask: repeating-linear-gradient(#000 0 5px, transparent 5px 10px); mask: repeating-linear-gradient(#000 0 5px, transparent 5px 10px); }
+.rail b { position: absolute; left: calc(var(--from) * 17px - 4px); top: 5px; width: calc((var(--to) - var(--from)) * 17px + 20px); height: 20px; border: 4px solid var(--ink); border-radius: 10px; background: var(--paper); }
+
+/* Results */
+#results { padding: 60px 0 64px; }
+table { width: 100%; margin-top: 21px; table-layout: fixed; border-spacing: 0; }
+th { padding: 0 16px 8px 0; font-size: var(--tiny); font-weight: 500; line-height: 1.4; text-align: left; }
+table tr > :last-child { padding-right: 0; text-align: right; }
+.board th, .board .where { color: var(--sign-grey); }
+.board td { padding: 9px 16px 9px 0; border-top: 1px solid var(--sign-rule); line-height: 1.35; vertical-align: middle; }
+.board .num { font-size: var(--number); font-weight: 700; line-height: 1; letter-spacing: -.4px; white-space: nowrap; }
+.board small { font-size: var(--body); font-weight: 600; letter-spacing: 0; }
+.board th:nth-child(1) { width: 7%; }
+.board th:nth-child(2) { width: 19%; }
+.board th:nth-child(3) { width: 58%; }
+.more { display: none; justify-content: center; width: 100%; margin-top: 12px; border-color: var(--sign-ring); font-size: var(--text); }
+
+/* What I do: all five lines run down the left edge, and each one leaves for its own section */
+.work-head { padding-top: 76px; padding-left: var(--indent); }
+.trunk { position: absolute; left: var(--x); top: 0; bottom: -1px; width: 14px; background: var(--c); }
+.line { position: relative; max-width: 1280px; margin: 0 auto; }
+.fold-head { position: relative; }
+.line .fold-head { display: flex; align-items: center; gap: 14px; padding: 52px var(--side) 36px var(--indent); }
+.line .fold-head::before { content: ""; position: absolute; left: var(--x); right: calc(50% - 50vw); top: 0; bottom: 0; border: solid var(--c); border-width: 0 0 14px 14px; border-bottom-left-radius: 46px; }
+.line h3 { font-size: var(--title); line-height: 1.1; letter-spacing: -.2px; }
+.sum, .tog { display: none; }
+.stops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 32px; padding: 18px var(--side) 0 var(--indent); }
+.ana .stops { grid-template-columns: minmax(0, 9fr) minmax(0, 5fr) minmax(0, 9fr); }
+.stops li { position: relative; font-size: var(--text); line-height: 1.45; }
+.stops li::before { content: ""; position: absolute; left: 0; top: -39px; width: 28px; height: 28px; border: 5px solid var(--ink); border-radius: 50%; background: var(--paper); }
+.stops b { display: block; font-size: var(--name); line-height: 1.25; }
+.stops p { margin-top: 4px; }
+.tools { margin-top: 20px; padding: 0 var(--side) 0 var(--indent); color: var(--grey); font-size: var(--small); }
+
+/* Experience */
+#experience, #how, #free { padding-top: var(--space); }
+.jobs th { padding-right: 24px; color: var(--grey); }
+.jobs td { padding: 15px 24px 15px 0; border-top: 1px solid var(--rule); font-size: var(--text); line-height: 1.4; vertical-align: top; }
+.jobs b, .jobs b + span { display: block; }
+.jobs b { font-size: var(--name); line-height: 1.25; }
+.jobs th:nth-child(1) { width: 18%; }
+.jobs th:nth-child(2) { width: 26%; }
+.jobs th:nth-child(3) { width: 42%; }
+.badges { display: flex; justify-content: flex-end; gap: 5px; }
+
+/* How I work */
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 40px; margin-top: 30px; }
+.rules .fold { padding-top: 14px; border-top: 5px solid var(--ink); }
+.rules h3 { font-size: var(--name); line-height: 1.25; }
+.rules p { margin-top: 7px; color: var(--grey); font-size: var(--text); line-height: 1.45; }
+
+/* In my free time: a brown sign, the color US roads use for recreation */
+.park { padding: 44px 52px 42px; border-radius: 24px; background: var(--park); box-shadow: inset 0 0 0 8px var(--park), inset 0 0 0 12px #ffffff; color: #ffffff; }
+.park ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 48px; margin-top: 28px; padding: 0; list-style-type: ""; }
+.park li { font-size: var(--lead); font-weight: 600; line-height: 1.3; text-wrap: pretty; }
+.park img { width: 76px; margin-bottom: 16px; }
+.team { margin-top: 30px; padding-top: 24px; border-top: 2px solid var(--park-rule); font-size: var(--name); line-height: 1.45; }
+
+/* Contact */
+footer { margin-top: var(--space); padding-bottom: 44px; }
+.go { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 36px 64px; padding-top: 48px; color: var(--sign-soft); }
+.go h2, .mail, .links { color: #ffffff; }
+.go p { margin-top: 16px; }
+.go ul { margin-top: 10px; padding-left: 20px; }
+.go li { margin-top: 5px; }
+.mail { display: inline-block; font-size: min(var(--head), 4vw - 5px); font-weight: 700; line-height: 1.1; letter-spacing: -.6px; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 18px; }
+.links a { font-weight: 600; line-height: 44px; }
+.go .links + p { margin-top: 12px; }
+.foot { margin-top: 44px; color: var(--sign-grey); font-size: var(--tiny); }
+
+/* When a job is picked, the script adds .off to everything on the other lines */
+.track.off { stroke: var(--mute); }
+.pill.off { stroke: var(--mute-ring); }
+.label.off { fill: var(--mute-ink); }
+li.off { --grey: var(--mute-ink); color: var(--mute-ink); }
+.rail i.off { background: var(--mute); }
+li.off .rail b { border-color: var(--mute-ring); }
+.trunk.off { visibility: hidden; }
+tr.off, .line.off { display: none; }
+
+/* ---------- 4. Smaller screens ---------- */
+@media (max-width: 1279px) {
+  :root { --hero: 62px; }
+  .canvas { zoom: .89; }
+}
+
+@media (max-width: 1139px) {
+  #work { --side: 40px; }
+  .canvas { zoom: .79; }
+}
+
+/* Tablets and phones: one column, and the tall map takes the place of the wide one and the experience table */
+@media (max-width: 1019px) {
+  :root { --hero: min(46px, (100vw - 40px) / 7.5); --head: 36px; --lead: 20px; --side: 20px; --indent: 20px; --space: 60px; }
+  #work { --side: 20px; }
+  h1 { letter-spacing: -.6px; }
+  .map, #experience, .bar .name, .trunk, .line .fold-head::before { display: none; }
+  .map-tall { display: block; }
+  .band { display: flex; justify-content: space-between; align-items: flex-end; height: 168px; padding-left: var(--side); }
+  .band .name { padding-bottom: 15px; font-size: var(--title); line-height: 1.1; }
+  .band img { width: 222px; }
+  .intro, .go { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .intro { padding: 12px 0 30px; }
+  .years { margin-top: 16px; }
+  .pick p { font-size: 22px; }
+  .work-head { padding-top: 56px; }
+  .line .fold-head { padding: 40px var(--side) 18px; }
+  .stops, .ana .stops { grid-template-columns: minmax(0, 1fr); gap: 0; margin-left: 36px; padding: 0 var(--side) 0 0; border-left: 12px solid var(--c); }
+  .stops li { max-width: 700px; padding: 0 0 18px 28px; }
+  .stops li:last-child { padding-bottom: 0; }
+  .stops li::before { left: -20px; top: -1px; }
+  .tools { max-width: 760px; }
+  .rules { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+  .park { margin: 0 -6px; padding: 30px 28px 28px; border-radius: 20px; box-shadow: inset 0 0 0 6px var(--park), inset 0 0 0 9px #ffffff; }
+  .park ul { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 22px; }
+  .park li { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 18px; align-items: center; }
+  .park img { width: 60px; margin: 0; }
+  .team { margin-top: 24px; padding-top: 20px; font-size: var(--body); }
+  footer { padding-bottom: 36px; }
+  .go { padding-top: 32px; }
+  .mail { font-size: min(30px, 8vw); letter-spacing: -.3px; text-underline-offset: 6px; }
+  .foot { margin-top: 28px; }
+}
+
+/* Phones: results stack, and the long sections fold behind a plus sign */
+@media (max-width: 619px) {
+  :root { --number: 30px; --title: 23px; }
+  .bar { padding: 8px 0; }
+  .bar nav { gap: 0 22px; }
+  .bar .wide-only { display: none; }
+  .band .name { font-size: 30px; }
+  .pick { padding-bottom: 24px; }
+  .opt { height: 44px; }
+
+  #results { padding: 44px 0 32px; }
+  .board thead { display: none; }
+  .board, .board tbody { display: block; }
+  .board tr { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: baseline; padding: 11px 0 12px; border-top: 1px solid var(--sign-rule); }
+  .board tr.off, .js .short .extra { display: none; }
+  .board td { padding: 0; border: 0; }
+  .board td:first-child { align-self: start; }
+  .board td:nth-child(3) { grid-area: 2 / 2 / 3 / 4; margin-top: 3px; font-size: var(--text); }
+  .board .where { font-size: var(--small); }
+  .js .short + .more { display: flex; }
+
+  .work-head { padding-top: 48px; }
+  .line { margin-top: 14px; border-top: 1px solid var(--rule); }
+  .line.pm { margin-top: 0; border-top: 0; }
+  .line .fold-head { gap: 12px; padding: 18px var(--side) 16px; }
+  .line h3 { padding-right: 40px; }
+  .badge.big { --size: 40px; }
+  .stops, .ana .stops { margin-left: 34px; }
+  .tools { margin: 16px 0 12px; }
+  .rules { gap: 0; margin-top: 14px; border-bottom: 1px solid var(--rule); }
+  .rules .fold { border-top: 1px solid var(--rule); padding: 0; }
+  .rules .fold-head { padding: 13px 0 14px; }
+  .rules p { margin: -7px 0 14px; }
+  .rules h3 { padding-right: 36px; }
+
+  .js .fold:not(.open) .body { display: none; }
+  .js .fold:not(.open) .sum { display: block; margin: -10px 20px 16px 72px; color: var(--grey); font-size: var(--small); line-height: 1.4; }
+  .js .tog { display: block; position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; }
+  .tog::before, .tog::after { content: ""; position: absolute; right: 22px; top: 50%; width: 20px; height: 3px; margin-top: -1px; background: var(--ink); }
+  .tog::after { transform: rotate(90deg); transition: transform .2s; }
+  .tog[aria-expanded="true"]::after { transform: none; }
+  .rules .tog::before, .rules .tog::after { right: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; } }
