@@ -96,6 +96,7 @@ button { font-family: inherit; cursor: pointer; }
 .wrap { position: relative; max-width: 1280px; margin: 0 auto; padding: 0 var(--side); }
 .quiet { color: var(--grey); }
 .nb { white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 .sign { background: var(--sign); color: #ffffff; }
 .sign.rule { padding-top: 12px; }
@@ -214,6 +215,60 @@ table tr > :last-child { padding-right: 0; text-align: right; }
 .jobs th:nth-child(3) { width: 42%; }
 .badges { display: flex; justify-content: flex-end; gap: 5px; }
 
+/* On GitHub: GitHub's own counts, drawn in the engineering line's green by _scripts/github_activity.py */
+#github { padding-top: var(--space); }
+figure { margin: 0; }
+figcaption, .gh-note { color: var(--grey); font-size: var(--tiny); line-height: 1.4; }
+.gh-lede { max-width: 720px; margin-top: 14px; color: var(--grey); font-size: var(--text); line-height: 1.45; }
+.gh-top { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 32px 64px; align-items: end; margin-top: 34px; }
+.gh-hero b { display: block; font-size: var(--hero); line-height: .98; letter-spacing: -1px; }
+.gh-hero span { display: block; max-width: 400px; margin-top: 12px; font-size: var(--lead); font-weight: 600; line-height: 1.3; text-wrap: balance; }
+.gh-plot { position: relative; height: 168px; margin: 18px 0 30px 48px; }
+.gh-tick { position: absolute; left: 0; right: 0; bottom: calc(var(--v) / var(--top) * 100%); border-top: 1px solid var(--rule); }
+.gh-tick span { position: absolute; right: calc(100% + 8px); top: -.7em; color: var(--grey); font-size: var(--tiny); line-height: 1.4; font-variant-numeric: tabular-nums; }
+.gh-plot ol { position: absolute; inset: 0; display: flex; }
+.gh-plot li { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.gh-plot i { width: min(24px, 60%); height: max(2px, var(--v) / var(--top) * 100%); border-radius: 4px 4px 0 0; background: var(--eng); }
+.gh-plot b { margin-bottom: 6px; font-size: var(--small); line-height: 1; }
+.gh-plot li > span { position: absolute; top: calc(100% + 8px); color: var(--grey); font-size: var(--tiny); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.gh-cal { margin-top: 44px; }
+.gh-cal figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+.gh-key { display: flex; align-items: center; gap: 3px; }
+.gh-key i { width: 12px; height: 12px; border-radius: 2px; }
+.gh-key i:first-of-type { margin-left: 5px; }
+.gh-key i:last-of-type { margin-right: 5px; }
+.gh-scroll { margin-top: 10px; overflow-x: auto; }
+.gh-months, .gh-days { display: grid; grid-template-columns: repeat(var(--weeks), minmax(0, 1fr)); column-gap: 3px; }
+.gh-months { margin-bottom: 6px; color: var(--grey); font-size: var(--tiny); line-height: 1.2; }
+.gh-months span { white-space: nowrap; }
+.gh-days { grid-template-rows: repeat(7, auto); grid-auto-flow: column; row-gap: 3px; padding: 2px 0; }
+.gh-days i { aspect-ratio: 1; border-radius: 2px; }
+.gh-days .pad { visibility: hidden; }
+.gh-days i:hover, .gh-plot li:hover i { outline: 2px solid var(--ink); outline-offset: 1px; }
+:is(.gh-days, .gh-key) .c0 { background: var(--mute); }
+/* One hue, light to dark. Each step clears 2:1 against the page and sits apart from the next (checked in OKLab) */
+:is(.gh-days, .gh-key) .c1 { background: color-mix(in srgb, var(--eng) 50%, var(--paper)); }
+:is(.gh-days, .gh-key) .c2 { background: color-mix(in srgb, var(--eng) 70%, var(--paper)); }
+:is(.gh-days, .gh-key) .c3 { background: var(--eng); }
+:is(.gh-days, .gh-key) .c4 { background: color-mix(in srgb, var(--eng) 70%, #000000); }
+.gh-note { margin-top: 14px; }
+.gh-sub { margin-top: 56px; font-size: var(--title); line-height: 1.1; letter-spacing: -.2px; }
+.gh-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 40px; margin-top: 24px; padding: 0; list-style-type: ""; }
+.gh-projects li { padding-top: 14px; border-top: 5px solid var(--eng); }
+.gh-projects h4 { margin: 0; font-size: var(--name); line-height: 1.25; }
+.gh-projects h4 a { text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.gh-projects h4 a:hover { color: var(--eng); }
+.gh-projects .meta { margin-top: 2px; font-size: var(--small); }
+.gh-projects p { margin-top: 7px; color: var(--grey); font-size: var(--text); line-height: 1.45; }
+.gh-tip { position: fixed; z-index: 1; padding: 5px 10px; border-radius: 6px; background: var(--sign); color: #ffffff; font-size: var(--tiny); line-height: 1.35; white-space: nowrap; pointer-events: none; transform: translate(-50%, calc(-100% - 8px)); }
+.gh-tip[hidden] { display: none; }
+@media (prefers-color-scheme: dark) {
+  :is(.gh-days, .gh-key) .c1 { background: color-mix(in srgb, var(--eng) 58%, var(--paper)); }
+  :is(.gh-days, .gh-key) .c2 { background: color-mix(in srgb, var(--eng) 78%, var(--paper)); }
+  :is(.gh-days, .gh-key) .c4 { background: color-mix(in srgb, var(--eng) 70%, #ffffff); }
+  .gh-tip { background: #ffffff; color: #0b0b0b; }
+}
+
 /* How I work */
 .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 40px; margin-top: 30px; }
 .rules .fold { padding-top: 14px; border-top: 5px solid var(--ink); }
@@ -282,7 +337,8 @@ tr.off, .line.off { display: none; }
   .stops li:last-child { padding-bottom: 0; }
   .stops li::before { left: -20px; top: -1px; }
   .tools { max-width: 760px; }
-  .rules { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+  .rules, .gh-projects { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+  .gh-top { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .park { margin: 0 -6px; padding: 30px 28px 28px; border-radius: 20px; box-shadow: inset 0 0 0 6px var(--park), inset 0 0 0 9px #ffffff; }
   .park ul { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 22px; }
   .park li { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 18px; align-items: center; }
@@ -328,6 +384,14 @@ tr.off, .line.off { display: none; }
   .rules .fold-head { padding: 13px 0 14px; }
   .rules p { margin: -7px 0 14px; }
   .rules h3 { padding-right: 36px; }
+
+  /* The year labels thin out, and the 12 months scroll sideways, opening on the latest weeks */
+  .gh-plot { margin-left: 44px; }
+  .gh-plot li:nth-child(even) > span { visibility: hidden; }
+  .gh-scroll { direction: rtl; }
+  .gh-grid { width: max-content; direction: ltr; }
+  .gh-months, .gh-days { grid-template-columns: repeat(var(--weeks), 11px); }
+  .gh-projects { gap: 24px; }
 
   .js .fold:not(.open) .body { display: none; }
   .js .fold:not(.open) .sum { display: block; margin: -10px 20px 16px 72px; color: var(--grey); font-size: var(--small); line-height: 1.4; }
