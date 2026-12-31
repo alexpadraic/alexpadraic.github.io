@@ -192,8 +192,9 @@
         <tr class="pm extra"><td><span class="badge mid pm" role="img" aria-label="Product management">P</span></td><td class="num">20%</td><td>more revenue from surge pricing</td><td class="where">Getaround</td></tr>
         <tr class="data"><td><span class="badge mid data" role="img" aria-label="Data engineering">D</span></td><td class="num">10 s</td><td>query time after the move to BigQuery, down from 2 minutes</td><td class="where">Getaround</td></tr>
         <tr class="data extra"><td><span class="badge mid data" role="img" aria-label="Data engineering">D</span></td><td class="num">$50M</td><td>ARR of data products running on pipelines I built</td><td class="where">Rakuten</td></tr>
-        <tr class="data"><td><span class="badge mid data" role="img" aria-label="Data engineering">D</span></td><td class="num">5M</td><td>products scored, up from 100k, with 4+ new data sources</td><td class="where">FoodHealth</td></tr>
-        <tr class="data extra"><td><span class="badge mid data" role="img" aria-label="Data engineering">D</span></td><td class="num">1M</td><td>products scored and approved, up from 100k</td><td class="where">FoodHealth</td></tr>
+        <tr class="data"><td><span class="badge mid data" role="img" aria-label="Data engineering">D</span></td><td class="num">5M</td><td>scores run, with 4+ new data sources</td><td class="where">FoodHealth</td></tr>
+        <tr class="data"><td><span class="badge mid data" role="img" aria-label="Data engineering">D</span></td><td class="num">350k</td><td>approvals in a single week, up from about 1k in a typical week</td><td class="where">FoodHealth</td></tr>
+        <tr class="data extra"><td><span class="badge mid data" role="img" aria-label="Data engineering">D</span></td><td class="num">1M</td><td>approved product scores, up from 100k</td><td class="where">FoodHealth</td></tr>
         <tr class="eng"><td><span class="badge mid eng" role="img" aria-label="Backend, product and full-stack engineering">B</span></td><td class="num">867</td><td>merged pull requests in 16 months, across 25 repositories</td><td class="where">FoodHealth</td></tr>
         <tr class="eng extra"><td><span class="badge mid eng" role="img" aria-label="Backend, product and full-stack engineering">B</span></td><td class="num">95%</td><td>less time to develop a data attribute, from better internal tools</td><td class="where">Rakuten</td></tr>
         <tr class="ai"><td><span class="badge mid ai" role="img" aria-label="AI">A</span></td><td class="num"><small>up to</small> 50%</td><td>lower claims costs in 6 months, from its first production AI model</td><td class="where">Getaround</td></tr>
@@ -201,7 +202,7 @@
         <tr class="ana extra"><td><span class="badge mid ana" role="img" aria-label="Trade and health analysis">T</span></td><td class="num">48.94</td><td>out of 100: the typical US grocery basket, from our 2025 report with NielsenIQ</td><td class="where">FoodHealth</td></tr>
       </tbody>
     </table>
-    <button class="btn ghost more" type="button">Show all 12 results</button>
+    <button class="btn ghost more" type="button">Show all 13 results</button>
   </div>
 </section>
 
@@ -235,7 +236,7 @@
         <li><b>APELLAS, LLC</b><p>Through my own company, I did data engineering for transportation consulting firms and the American Association of Port Authorities.</p></li>
         <li><b>Rakuten</b><p>I built Airflow and Matillion pipelines, and moved systems from Redshift to Snowflake, which improved query performance 90%.</p></li>
         <li><b>Getaround</b><p>I set up the company’s data infrastructure. I moved it off the production Postgres database to BigQuery on Google Cloud, and moved ETL to Airflow, which improved uptime and lowered cost.</p></li>
-        <li><b>FoodHealth</b><p>I built up the scored inventory from 100k products to 5M, with 1M approved. I moved scoring from a legacy Django app into Dagster and automated QA and score reporting, which took time to score from weeks to minutes.</p></li>
+        <li><b>FoodHealth</b><p>When I joined, engineers ran scoring by hand and dietitians checked scores manually, about 1k approvals in a typical week. I moved scoring out of a legacy Django app into Dagster, automated it up to dietitian review, added the logging and monitoring it lacked, and took time to score from weeks to minutes, so dietitians could run everything themselves. Approvals reached 350k in a single week, and approved product scores grew from 100k to 1M, with 5M scores run.</p></li>
       </ol>
       <p class="tools">Dagster, Airflow, dbt, Meltano, Dataform, Databricks, PostgreSQL, BigQuery, Snowflake, OpenSearch, Weaviate, pgvector</p>
     </div>
